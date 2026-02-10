@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import WalletConnect from "./components/WalletConnect";
+import RewardPool from "./components/RewardPool";
+import "./App.css";
 
 function App() {
+  const [signer, setSigner] = useState(null);
+  const [account, setAccount] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <div className="container">
+        <h1 className="title">🎰 ETH Sweepstake</h1>
+        <p className="subtitle">Fair • On-chain • Chainlink VRF</p>
+
+        {!account ? (
+          <WalletConnect setSigner={setSigner} setAccount={setAccount} />
+        ) : (
+          <>
+            <p className="wallet">
+              Connected: {account.slice(0, 6)}…{account.slice(-4)}
+            </p>
+            <RewardPool signer={signer} />
+          </>
+        )}
+      </div>
     </div>
   );
 }
