@@ -7,21 +7,19 @@ const WalletConnect = ({ setSigner, setAccount }) => {
   const connectWallet = async () => {
     try {
       if (!window.ethereum) {
-        alert("MetaMask not detected!");
+        alert("MetaMask not detected. Please install it to continue.");
         return;
       }
-
       setLoading(true);
       const provider = new ethers.BrowserProvider(window.ethereum);
       await provider.send("eth_requestAccounts", []);
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
-
       setSigner(signer);
       setAccount(address);
     } catch (err) {
       console.error(err);
-      alert("Failed to connect wallet");
+      alert("Failed to connect wallet. Please try again.");
     } finally {
       setLoading(false);
     }

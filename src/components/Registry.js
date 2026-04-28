@@ -1,7 +1,6 @@
 export default function Register({ onRegister }) {
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Logic to save user to your database goes here
     onRegister(); 
   };
   return (

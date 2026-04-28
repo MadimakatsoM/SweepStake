@@ -10,8 +10,8 @@ function App() {
   return (
     <div className="app">
       <div className="container">
-        <h1 className="title">🎰 ETH Sweepstake</h1>
-        <p className="subtitle">Fair • On-chain • Chainlink VRF</p>
+        <h1 className="title">ETH Sweepstake</h1>
+        <p className="subtitle">Fair · On-chain · Chainlink VRF</p>
 
         {!account ? (
           <WalletConnect setSigner={setSigner} setAccount={setAccount} />
